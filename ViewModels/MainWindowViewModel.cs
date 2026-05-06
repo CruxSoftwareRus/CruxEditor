@@ -3,7 +3,6 @@ using Avalonia.Input;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System;
 using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
@@ -36,12 +35,6 @@ namespace CruxEditor.ViewModels {
 
 		[ObservableProperty]
 		private string _fontSizeView = "Font size: 12";
-
-		[ObservableProperty]
-		private string _cursorInfoView = "Row: 0 | Column: 0 | Symbol: 0";
-
-		[ObservableProperty]
-		private int _caretIndex;
 
 		[RelayCommand]
 		private void CreateDocument() {
@@ -116,14 +109,7 @@ namespace CruxEditor.ViewModels {
 		}
 
 		private void OnSpecialWrite(object? sender, KeyEventArgs args) {
-			if (args.Key == Key.OemOpenBrackets) {
 
-			}
-		}
-
-		partial void OnCaretIndexChanged(int value) {
-			//throw new NotImplementedException();
-			Debug.WriteLine(value);
 		}
 	}
 }

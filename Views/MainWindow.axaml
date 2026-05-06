@@ -50,7 +50,6 @@
 		</TextBox>
 
 		<TextBlock Grid.Row="2" Text="{Binding FontSizeView}" HorizontalAlignment="Left"/>
-		<TextBlock Grid.Row="2" Text="Crux Editor V0.1.0" HorizontalAlignment="Center"/>
-		<TextBlock Grid.Row="2" Text="{Binding CursorInfoView}" HorizontalAlignment="Right"/>
+		<TextBlock Grid.Row="2" Text="Crux Editor V0.1.0" HorizontalAlignment="Right"/>
 	</Grid>
 </Window>
