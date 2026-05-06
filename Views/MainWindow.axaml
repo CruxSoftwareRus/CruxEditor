@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="using:CruxEditor.ViewModels"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+		Width="800" Height="600"
+		MinWidth="300" MinHeight="100"
+		x:Class="CruxEditor.Views.MainWindow"
+		x:DataType="vm:MainWindowViewModel"
+		Icon="/Assets/avalonia-logo.ico"
+		Title="{Binding WindowTitle}">
+
+	<Design.DataContext>
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="30"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="20"/>
+		</Grid.RowDefinitions>
+
+		<Menu Grid.Row="0">
+			<MenuItem Header="_File">
+				<MenuItem Header="Create" Command="{Binding CreateDocumentCommand}"/>
+				<MenuItem Header="Open" Command="{Binding OpenDocumentCommand}"/>
+				<MenuItem Header="Save" Command="{Binding SaveDocumentCommand}"/>
+				<MenuItem Header="Save as" Command="{Binding SaveAsDocumentCommand}"/>
+				<MenuItem Header="Exit" Command="{Binding ExitApplicationCommand}"/>
+			</MenuItem>
+			<MenuItem Header="Edit">
+
+			</MenuItem>
+			<MenuItem Header="View">
+				<MenuItem Header="Font size+" Command="{Binding FontScaleCommand}" CommandParameter="+"/>
+				<MenuItem Header="Font size-" Command="{Binding FontScaleCommand}" CommandParameter="-"/>
+			</MenuItem>
+			<MenuItem Header="Editor">
+				
+			</MenuItem>
+		</Menu>
+
+		<TextBox Grid.Row="1" Name="ContentEditor" Text="{Binding Content}" CaretIndex="{Binding CaretIndex, Mode=TwoWay}" UndoLimit="-1" FontSize="{Binding FontSize}" AcceptsReturn="True" AcceptsTab="True">
+
+		</TextBox>
+
+		<TextBlock Grid.Row="2" Text="{Binding FontSizeView}" HorizontalAlignment="Left"/>
+		<TextBlock Grid.Row="2" Text="Crux Editor V0.1.0" HorizontalAlignment="Center"/>
+		<TextBlock Grid.Row="2" Text="{Binding CursorInfoView}" HorizontalAlignment="Right"/>
+	</Grid>
+</Window>
